@@ -1,0 +1,45 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "scrapyard/qwen4",
+  "small_model": "scrapyard/qwen4",
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  "provider": {
+    "scrapyard": {
+      "name": "aibox llama-swap",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:8080/v1",
+        "apiKey": "local"
+      },
+      "models": {
+        "qwen4": {
+          "name": "Qwen4-35B-A3B (128K, Fast Surgical Edits)",
+          "limit": {
+            "context": 131072,
+            "output": 12288
+          }
+        },
+        "inkling": {
+          "name": "Inkling-2-Mini (256K, Long Context & Greenfield)",
+          "limit": {
+            "context": 262144,
+            "output": 12288
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "scrapyard-codegraph": {
+      "type": "local",
+      "enabled": true,
+      "command": ["python3", "/opt/scrapyard-scripts/aibox_mcp_server.py"],
+      "environment": {
+        "CODEGRAPH_DIR": "/root/.cache/codegraph"
+      }
+    }
+  }
+}

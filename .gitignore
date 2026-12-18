@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+*.db
+*.db-shm
+*.db-wal
+*.log
+results/
+llama-swap-config.yaml
+opencode.json
+.DS_Store

@@ -1,0 +1,18 @@
+services:
+  scrapyard-agent:
+    build: .
+    image: scrapyard-llm:latest
+    container_name: scrapyard-agent
+    stdin_open: true
+    tty: true
+    working_dir: /workspace
+    environment:
+      - CODEGRAPH_DIR=/root/.cache/codegraph
+      - AI_HOST=${AI_HOST:-127.0.0.1}
+      - AI_PORT=${AI_PORT:-8080}
+    volumes:
+      - ${WORKSPACE_DIR:-./workspace}:/workspace
+      - ${CODEGRAPH_DIR:-~/.cache/codegraph}:/root/.cache/codegraph
+      - ./scripts:/opt/scrapyard-scripts:ro
+      - ./opencode.json:/root/.config/opencode/opencode.json:ro
+      - ./AGENTS.md:/root/.config/opencode/AGENTS.md:ro

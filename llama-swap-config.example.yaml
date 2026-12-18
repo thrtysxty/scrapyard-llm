@@ -1,0 +1,38 @@
+healthCheckTimeout: 180
+logLevel: info
+
+# Replace /path/to/llama.cpp and /path/to/models with paths on your inference host.
+models:
+  "inkling":
+    aliases:
+      - "unsloth/Inkling-2-Mini-UD-IQ3_XXS"
+      - "inkling2"
+      - "long"
+    ttl: 1800
+    cmd: >-
+      /path/to/llama.cpp-jb/build/bin/llama-server
+      -m /path/to/models/Inkling-2-Mini/Inkling-2-Mini-UD-IQ3_XXS.gguf
+      --alias inkling
+      --host 127.0.0.1 --port ${PORT}
+      -np 1 -c 262144 -ub 256 -fa on -ctk q8_0 -ctv q8_0 -t 4
+      -fit off -ngl 99 -ot "blk\.(22|23)\.ffn_.*_exps=CPU" --moe-cache-mib 512
+      --kvq --kvq-prefill-free-codes --load-mode none --jinja
+      --reasoning-budget 4096 --temp 1.0 --top-p 1.0 --top-k 0 --min-p 0.0
+
+  "qwen4":
+    aliases:
+      - "ista-daslab/Qwen4-35B-A3B-GSQ-RCO-IQ2_S"
+      - "fast"
+      - "edit"
+    ttl: 1800
+    cmd: >-
+      /path/to/llama.cpp/build/bin/llama-server
+      -m /path/to/models/Qwen4-gsq-rco/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf
+      --ple /path/to/models/Qwen4-gsq-rco/engram-Q8_0.gguf
+      --alias qwen4
+      --host 127.0.0.1 --port ${PORT}
+      -np 1 -c 131072 -fa on -ctk q8_0 -ctv q8_0 -t 4
+      -fit off -ngl 99 -ncmoe 18 --moe-cache-mib 1536
+      --load-mode none --lazy-mode on -ot per_layer_token_embd=CPU
+      --jinja --reasoning-effort high --reasoning-budget 4096
+      --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0
