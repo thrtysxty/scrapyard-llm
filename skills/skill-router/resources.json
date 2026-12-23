@@ -1,0 +1,74 @@
+[
+  {
+    "name": "nano-coding",
+    "kind": "skill",
+    "path": "skills/nano-coding/SKILL.md",
+    "keywords": ["code", "refactor", "compact", "lean", "minimal", "boilerplate", "token", "diff", "python", "swift", "typescript", "rust", "implement"],
+    "summary": "Write compact, idiomatic code from pass 1 without speculative abstractions, dead wrappers, or bloated diffs.",
+    "check": "Diff touches only required files with zero unused helpers, zero speculative abstractions, and passing tests."
+  },
+  {
+    "name": "tool-fixture",
+    "kind": "skill",
+    "path": "skills/tool-fixture/SKILL.md",
+    "keywords": ["agent", "mcp", "tool", "retry", "timeout", "json", "malformed", "fixture", "offline", "debug", "api", "oauth", "replay", "idempotency"],
+    "summary": "Reproduce failed agent or MCP tool runs offline using success, timeout, and malformed JSON fixtures while tracing retries.",
+    "check": "Zero duplicate writes on retry and zero live external network requests escape the fixture boundary."
+  },
+  {
+    "name": "blind-verify",
+    "kind": "skill",
+    "path": "skills/blind-verify/SKILL.md",
+    "keywords": ["verify", "test", "gate", "knockout", "knock-out", "firewall", "blind", "ael", "verify_gate", "regression", "assertion", "evidence", "unavailable"],
+    "summary": "Verify changes with firewalled tests, knock-out checks confirming tests fail when behavior is broken, and explicit UNAVAILABLE reporting.",
+    "check": "Every frozen check passes with concrete evidence, knock-out check fails when capability is removed, and unrun checks are marked UNAVAILABLE."
+  },
+  {
+    "name": "focus-audit",
+    "kind": "skill",
+    "path": "skills/focus-audit/SKILL.md",
+    "keywords": ["accessibility", "a11y", "keyboard", "tab", "focus", "dialog", "modal", "overlay", "selector", "ui", "web", "storefront", "portfolio"],
+    "summary": "Audit keyboard-only navigation, tab order, and overlay focus restoration without a pointer and report offending selectors.",
+    "check": "Focus returns to the invoking trigger after closing every dialog or overlay in both forward and reverse tab order."
+  },
+  {
+    "name": "chart-audit",
+    "kind": "skill",
+    "path": "skills/chart-audit/SKILL.md",
+    "keywords": ["chart", "plot", "graph", "benchmark", "data", "csv", "json", "figure", "matplotlib", "table", "experiment", "svg", "metrics"],
+    "summary": "Audit data visualizations and benchmark write-ups by recalculating plotted values against raw source data.",
+    "check": "Three sampled plotted values and axis units match recomputed raw source data within declared rounding tolerance."
+  },
+  {
+    "name": "aibox-codegraph",
+    "kind": "mcp",
+    "path": "/opt/aibox-scripts/aibox_mcp_server.py",
+    "keywords": ["codegraph", "symbol", "caller", "ast", "search", "navigate", "index", "architecture", "dependency", "repo"],
+    "summary": "Local MCP code graph server (codegraph_query, codegraph_context) for locating symbols, signatures, and callers before reading full files.",
+    "check": "Target symbol definitions and callers resolved via codegraph before opening large files."
+  },
+  {
+    "name": "orbital-memory",
+    "kind": "mcp",
+    "path": "/opt/aibox-scripts/orbital_memory.py",
+    "keywords": ["memory", "anchor", "recall", "store", "constraint", "session", "history", "context"],
+    "summary": "Enduring architectural memory tools (orbital_store, orbital_recall, orbital_anchors) for keeping session context lean.",
+    "check": "Verified constraints stored as compact anchors rather than raw log dumps."
+  },
+  {
+    "name": "codebase-memory-exploring",
+    "kind": "skill",
+    "path": "~/.claude/skills/codebase-memory-exploring/SKILL.md",
+    "keywords": ["explore", "codebase", "graph", "architecture", "map", "repo"],
+    "summary": "Codebase knowledge graph exploration workflow for unfamiliar repositories.",
+    "check": "Primary entry points and module boundaries mapped with file and symbol paths."
+  },
+  {
+    "name": "read-then-write",
+    "kind": "skill",
+    "path": "~/.claude/skills/read-then-write/SKILL.md",
+    "keywords": ["edit", "patch", "write", "file", "safe", "overwrite"],
+    "summary": "Enforce reading target files before editing or overwriting them.",
+    "check": "Exact file contents verified before every patch."
+  }
+]

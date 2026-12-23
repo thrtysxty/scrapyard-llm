@@ -7,6 +7,7 @@ __pycache__/
 *.db-wal
 *.log
 results/
+calibration/live_status.json
 llama-swap-config.yaml
 opencode.json
 .DS_Store

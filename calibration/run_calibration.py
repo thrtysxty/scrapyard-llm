@@ -87,7 +87,12 @@ def measure_aibox_mem(ssh_target: str):
         "  awk '/^VmSwap:/{print \"VMSWAP\",$2}' \"/proc/$pid/status\"; "
         "else echo 'VMSWAP 0'; fi"
     )
-    proc = subprocess.run(["ssh", "-o", "ConnectTimeout=5", ssh_target, cmd], capture_output=True, text=True)
+    ssh_key = os.environ.get("AI_SSH_KEY") or os.environ.get("AIBOX_SSH_KEY", "")
+    ssh_cmd = ["ssh", "-o", "ConnectTimeout=5", "-o", "BatchMode=yes"]
+    if ssh_key:
+        ssh_cmd.extend(["-i", ssh_key])
+    ssh_cmd.extend([ssh_target, cmd])
+    proc = subprocess.run(ssh_cmd, capture_output=True, text=True)
     if proc.returncode != 0:
         return None
     vram_used, vram_total, ram_used, ram_avail, sys_swap, vm_swap_kb = 0, 0, 0, 0, 0, 0
@@ -102,7 +107,8 @@ def measure_aibox_mem(ssh_target: str):
         elif parts[0] == "VMSWAP":
             vm_swap_kb = int(parts[1])
         elif len(parts) == 2 and parts[0].isdigit():
-            vram_used, vram_total = int(parts[0]), int(parts[1])
+            vram_used += int(parts[0])
+            vram_total += int(parts[1])
     return {
         "vram_used_mib": vram_used,
         "vram_total_mib": vram_total,
@@ -308,11 +314,31 @@ def main():
     print(f"=== AIBOX CALIBRATION SUITE v{SUITE_VERSION} (sha={fp}) ===")
     print(f"run_id={run_id} | model={args.model} | endpoint={args.endpoint} | decoding={LOCKED_DECODING}")
 
+    live_status_path = os.path.join(SCRIPT_DIR, "live_status.json")
+
+    def write_live(status: str, idx: int, current_task: str, task_started: float):
+        payload = {
+            "status": status,
+            "run_id": run_id,
+            "model": args.model,
+            "task_index": idx,
+            "task_total": len(selected),
+            "current_task": current_task,
+            "task_started_ts": task_started,
+            "updated_ts": time.time(),
+            "results": results,
+        }
+        tmp_p = live_status_path + ".tmp"
+        with open(tmp_p, "w", encoding="utf-8") as lf:
+            json.dump(payload, lf)
+        os.replace(tmp_p, live_status_path)
+
     before_mem = measure_aibox_mem(args.ssh)
     results = []
     max_vram, max_vmswap = 0, 0
 
-    for t in selected:
+    for idx, t in enumerate(selected, 1):
+        write_live("running", idx, t["id"], time.time())
         messages = [
             {"role": "system", "content": t["system"]},
             {"role": "user", "content": build_user_prompt(t)},
@@ -351,6 +377,7 @@ def main():
             "mem": mem,
         }
         results.append(row)
+        write_live("running", idx, t["id"], time.time())
         tag = "PASS" if passed else "FAIL"
         print(
             f"  [T{t['tier']} {tag}] {t['id']:28s} | tok={gen_tok:5d} | tg={tg:5.1f} t/s | "
@@ -358,6 +385,7 @@ def main():
             flush=True,
         )
 
+    write_live("done", len(selected), "", time.time())
     after_mem = measure_aibox_mem(args.ssh)
     swap_delta = (after_mem["sys_swap_mb"] - before_mem["sys_swap_mb"]) if (before_mem and after_mem) else None
 
