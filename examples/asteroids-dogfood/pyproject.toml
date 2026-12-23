@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asteroids-dogfood"
+version = "0.1.0"
+description = "Lean headless single-player Asteroids (stdlib only)"
+requires-python = ">=3.9"
+
+[tool.setuptools.packages.find]
+include = ["asteroids*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

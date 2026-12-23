@@ -1,0 +1,49 @@
+{
+  "entities": {
+    "requirement.playable_single_player_game": {
+      "verifier_files": {
+        "tests/test_game.py": {
+          "content_hash": "36f00cae174369ce385d49870242141e183642265e19609209940a0215abb91f"
+        }
+      }
+    },
+    "invariant.lives_and_game_over": {
+      "verifier_files": {
+        "tests/test_game.py": {
+          "content_hash": "36f00cae174369ce385d49870242141e183642265e19609209940a0215abb91f"
+        }
+      }
+    },
+    "invariant.screen_wrapping": {
+      "verifier_files": {
+        "tests/test_game.py": {
+          "content_hash": "36f00cae174369ce385d49870242141e183642265e19609209940a0215abb91f"
+        }
+      }
+    },
+    "component.game": {
+      "signatures": {
+        "asteroids::game::Game": {
+          "file": "asteroids/game.py",
+          "signature_hash": "9911e2222f62abd457ed448a0c64f9fb215b7c3ef445e895aeb97b3a81126579"
+        }
+      }
+    },
+    "operation.game::spawn_asteroids": {
+      "signatures": {
+        "asteroids::game::Game::spawn_asteroids": {
+          "file": "asteroids/game.py",
+          "signature_hash": "87947f44e87d21b071a00741a48dec99c607c9910b1b0c4d7d58dc1089ca70a5"
+        }
+      }
+    },
+    "operation.game::step": {
+      "signatures": {
+        "asteroids::game::Game::step": {
+          "file": "asteroids/game.py",
+          "signature_hash": "6686d082f79c2c2cd1540a5aab038d133a321104e27bf6ecf93218728a62eeee"
+        }
+      }
+    }
+  }
+}
